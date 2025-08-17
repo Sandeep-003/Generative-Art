@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Art Playground</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">math art playground</h1>
+            <nav class="nav">
+                <a href="#gallery" class="nav-link">gallery</a>
+                <a href="#playground" class="nav-link">playground</a>
+                <a href="https://github.com/Sandeep-003/Generative-Art" class="nav-link">github</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="hero">
+            <div class="container">
+                <h2 class="hero-title">beautiful patterns from mathematical equations</h2>
+                <p class="hero-subtitle">explore interactive visualizations of mathematical formulas and create stunning generative art</p>
+            </div>
+        </section>
+
+        <section id="gallery" class="gallery">
+            <div class="container">
+                <div class="gallery-grid">
+                    <!-- Rose Curve -->
+                    <div class="pattern-card" data-pattern="rose">
+                        <div class="pattern-canvas-container">
+                            <canvas class="pattern-canvas" id="rose-canvas" width="300" height="300"></canvas>
+                        </div>
+                        <div class="pattern-info">
+                            <h3 class="pattern-title">Rose Curve</h3>
+                            <p class="pattern-description">r = cos(k × θ) creates beautiful rose-like patterns with varying petal counts</p>
+                            <div class="pattern-controls">
+                                <label>Petals (k): <input type="range" id="rose-k" min="1" max="20" value="6"></label>
+                                <label>Radius: <input type="range" id="rose-radius" min="0.1" max="0.9" step="0.02" value="0.45"></label>
+                                <button class="animate-btn" data-target="rose">Animate</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lissajous Curve -->
+                    <div class="pattern-card" data-pattern="lissajous">
+                        <div class="pattern-canvas-container">
+                            <canvas class="pattern-canvas" id="lissajous-canvas" width="300" height="300"></canvas>
+                        </div>
+                        <div class="pattern-info">
+                            <h3 class="pattern-title">Lissajous Curve</h3>
+                            <p class="pattern-description">x = sin(aθ + δ), y = sin(bθ) creates harmonious oscillating patterns</p>
+                            <div class="pattern-controls">
+                                <label>A: <input type="range" id="lissajous-a" min="1" max="10" value="5"></label>
+                                <label>B: <input type="range" id="lissajous-b" min="1" max="10" value="4"></label>
+                                <label>Phase: <input type="range" id="lissajous-delta" min="0" max="6.28" step="0.1" value="1.57"></label>
+                                <button class="animate-btn" data-target="lissajous">Animate</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Spirograph -->
+                    <div class="pattern-card" data-pattern="spirograph">
+                        <div class="pattern-canvas-container">
+                            <canvas class="pattern-canvas" id="spirograph-canvas" width="300" height="300"></canvas>
+                        </div>
+                        <div class="pattern-info">
+                            <h3 class="pattern-title">Spirograph</h3>
+                            <p class="pattern-description">hypocycloid patterns created by rolling circles</p>
+                            <div class="pattern-controls">
+                                <label>R: <input type="range" id="spiro-R" min="50" max="150" value="100"></label>
+                                <label>r: <input type="range" id="spiro-r" min="10" max="80" value="30"></label>
+                                <label>d: <input type="range" id="spiro-d" min="10" max="100" value="50"></label>
+                                <button class="animate-btn" data-target="spirograph">Animate</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mandelbrot -->
+                    <div class="pattern-card" data-pattern="mandelbrot">
+                        <div class="pattern-canvas-container">
+                            <canvas class="pattern-canvas" id="mandelbrot-canvas" width="300" height="300"></canvas>
+                        </div>
+                        <div class="pattern-info">
+                            <h3 class="pattern-title">Mandelbrot Set</h3>
+                            <p class="pattern-description">z² + c fractal showcasing infinite complexity</p>
+                            <div class="pattern-controls">
+                                <label>Zoom: <input type="range" id="mandel-zoom" min="0.5" max="5" step="0.1" value="1"></label>
+                                <label>Iterations: <input type="range" id="mandel-iter" min="50" max="500" value="100"></label>
+                                <button class="animate-btn" data-target="mandelbrot">Animate</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fourier Series -->
+                    <div class="pattern-card" data-pattern="fourier">
+                        <div class="pattern-canvas-container">
+                            <canvas class="pattern-canvas" id="fourier-canvas" width="300" height="300"></canvas>
+                        </div>
+                        <div class="pattern-info">
+                            <h3 class="pattern-title">Fourier Series</h3>
+                            <p class="pattern-description">sum of sine waves creating complex periodic functions</p>
+                            <div class="pattern-controls">
+                                <label>Harmonics: <input type="range" id="fourier-n" min="1" max="20" value="5"></label>
+                                <label>Amplitude: <input type="range" id="fourier-amp" min="0.1" max="2" step="0.1" value="1"></label>
+                                <button class="animate-btn" data-target="fourier">Animate</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Julia Set -->
+                    <div class="pattern-card" data-pattern="julia">
+                        <div class="pattern-canvas-container">
+                            <canvas class="pattern-canvas" id="julia-canvas" width="300" height="300"></canvas>
+                        </div>
+                        <div class="pattern-info">
+                            <h3 class="pattern-title">Julia Set</h3>
+                            <p class="pattern-description">fractal patterns from complex quadratic polynomials</p>
+                            <div class="pattern-controls">
+                                <label>Real: <input type="range" id="julia-real" min="-2" max="2" step="0.01" value="-0.7"></label>
+                                <label>Imag: <input type="range" id="julia-imag" min="-2" max="2" step="0.01" value="0.27"></label>
+                                <button class="animate-btn" data-target="julia">Animate</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="playground" class="playground">
+            <div class="container">
+                <h2 class="section-title">interactive playground</h2>
+                <div class="playground-container">
+                    <div class="canvas-container">
+                        <canvas id="main-canvas" width="800" height="600"></canvas>
+                    </div>
+                    <div class="controls-panel">
+                        <div class="control-group">
+                            <h4>Pattern Selection</h4>
+                            <select id="pattern-select">
+                                <option value="rose">Rose Curve</option>
+                                <option value="lissajous">Lissajous</option>
+                                <option value="spirograph">Spirograph</option>
+                                <option value="mandelbrot">Mandelbrot</option>
+                                <option value="fourier">Fourier Series</option>
+                                <option value="julia">Julia Set</option>
+                            </select>
+                        </div>
+                        <div id="dynamic-controls"></div>
+                        <div class="control-group">
+                            <button id="export-btn" class="export-btn">Export as PNG</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Math Art Playground • Built with WebAssembly & C++</p>
+        </div>
+    </footer>
+
+    <script src="patterns.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

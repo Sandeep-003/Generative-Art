@@ -1,0 +1,46 @@
+name: Build & Deploy (WebAssembly)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Emscripten SDK
+        uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: latest
+          actions-cache-folder: emsdk-cache
+
+      - name: Configure (emcmake)
+        run: emcmake cmake -S . -B web_build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build (emmake)
+        run: emmake cmake --build web_build -j
+
+      - name: Prepare Pages artifact
+        run: |
+          mkdir site
+          cp web_build/math_art_playground.html site/index.html
+          cp web_build/math_art_playground.js site/
+          cp web_build/math_art_playground.wasm site/
+          if [ -d web ]; then cp -r web site/; fi
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v4
